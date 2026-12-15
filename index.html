@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREET FIGHTER 6 · 街头霸王系列演进与格斗出招志</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 1. 顶部涂鸦霓虹导航栏 + 动态 6 格斗气槽 (Drive Gauge) -->
+  <header class="sf-nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="sf-badge">SF6</span>
+        <div class="brand-text">
+          <strong>STREET FIGHTER</strong>
+          <small>街头霸王格斗志</small>
+        </div>
+      </a>
+
+      <!-- 动态 6 格斗气槽特效 -->
+      <div class="drive-system" title="点击下方OD必杀技可测试斗气消耗与回气">
+        <span class="drive-label" id="driveStatus">DRIVE GAUGE · MAX</span>
+        <div class="drive-bar" id="driveBar">
+          <span class="drive-cell"></span>
+          <span class="drive-cell"></span>
+          <span class="drive-cell"></span>
+          <span class="drive-cell"></span>
+          <span class="drive-cell"></span>
+          <span class="drive-cell"></span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">街机画卷</a>
+        <a href="#evolution">版本演进</a>
+        <a href="#fighters">格斗家</a>
+        <a href="#combos">格斗技巧</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <!-- 2. 三图街机轮播 (保留 20% 极浅底色，完整展现原图张力) -->
+  <section id="home" class="sf-hero">
+    <div class="slides">
+      <div class="slide active" style="background-image: url('images/sf-banner1.jpg');">
+        <div class="slide-mask">
+          <div class="hero-content">
+            <span class="neon-tag">HERE COMES A NEW CHALLENGER</span>
+            <h1>街头涂鸦美学 · 斗气系统全开</h1>
+            <p>从 1987 年街机投币厅到 2026 年全球格斗电竞巅峰，体验最纯粹的立回与心理博弈。</p>
+            <div class="hero-btns">
+              <a href="#fighters" class="btn-pink">选择你的格斗家 ➔</a>
+              <a href="#evolution" class="btn-cyan">回顾历代版本</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/sf-banner2.jpg');">
+        <div class="slide-mask">
+          <div class="hero-content">
+            <span class="neon-tag">1987 — 2025 · ARCADE LEGEND</span>
+            <h1>双人对战格斗游戏的永恒始祖</h1>
+            <p>跨越近四十载的世代进化，见证波动拳、昇龙拳与百裂脚的传奇传承。</p>
+            <div class="hero-btns">
+              <a href="#evolution" class="btn-pink">查看演进时间轴 ➔</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/sf-banner3.jpg');">
+        <div class="slide-mask">
+          <div class="hero-content">
+            <span class="neon-tag">CLASSIC vs MODERN CONTROLS</span>
+            <h1>经典搓招与现代一键必杀自由切换</h1>
+            <p>无论是追求帧数极限的老牌街机玩家，还是刚踏入大都会市的新锐，都能打出华丽连段。</p>
+            <div class="hero-btns">
+              <a href="#combos" class="btn-pink">演练实战出招表 ➔</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+    <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+    <div class="carousel-dots">
+      <span class="dot active" onclick="goSlide(0)"></span>
+      <span class="dot" onclick="goSlide(1)"></span>
+      <span class="dot" onclick="goSlide(2)"></span>
+    </div>
+  </section>
+
+  <!-- 3. 历代版本演进脉络（1987—2025） -->
+  <section id="evolution" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-neon">CHRONOLOGY · 1987—2025</span>
+        <h2>历代版本演进脉络</h2>
+        <p>从投币街机基板到现代 RE 引擎，双人对战格斗系统的每一次突破</p>
+      </div>
+
+      <div class="timeline-grid">
+        <div class="evo-card">
+          <div class="evo-year">1987</div>
+          <h3>首作问世 · 街机格斗始祖</h3>
+          <p>卡普空推出初代《街头霸王》，开创双人对打格斗游戏先河，确立了“波动拳”“昇龙拳”“龙卷旋风脚”等经典指令雏形。</p>
+          <span class="evo-tag">CP System 街机时代</span>
+        </div>
+
+        <div class="evo-card highlight-pink">
+          <div class="evo-year">1991 — 1994</div>
+          <h3>二代黄金期 · 全球街机狂潮</h3>
+          <p>《街头霸王II》引爆全球街机厅热潮，奠定了取消连击（Combo）系统与八大初始世界格斗家格局，成为格斗游戏教科书。</p>
+          <span class="evo-tag">《街霸II》系列巅峰</span>
+        </div>
+
+        <div class="evo-card">
+          <div class="evo-year">1995 — 2025</div>
+          <h3>世代进化 · 斗气系统与新纪元</h3>
+          <p>历经《ZERO》前传、《III》的 Blocking 格挡、水墨风《IV》、电竞化《V》，直至 2023 年《街头霸王6》推出“斗气系统”与现代操作模式（2025 年更新 Years 1-2 合集）。</p>
+          <span class="evo-tag">RE Engine · 现代电竞</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 格斗家档案与实战出招技巧（含经典/现代一键切换器） -->
+  <section id="fighters" class="section bg-dark-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="sub-neon">FIGHTER ARCHIVES & COMMAND LIST</span>
+        <h2>格斗家档案与实战出招技巧</h2>
+        <p>切换格斗家查看立回思路，点击右侧按钮一键切换“经典操作”与“现代操作”指令</p>
+      </div>
+
+      <!-- 控制栏：左侧格斗家标签 + 右侧操作模式切换器 -->
+      <div id="combos" class="control-toolbar">
+        <div class="fighter-tabs">
+          <button class="tab-btn active" data-target="ryu">🇯🇵 隆 (Ryu)</button>
+          <button class="tab-btn" data-target="chunli">🇨🇳 春丽 (Chun-Li)</button>
+          <button class="tab-btn" data-target="luke">🇺🇸 卢克 (Luke)</button>
+        </div>
+
+        <!-- 现代操作 (Modern) vs 经典操作 (Classic) 一键切换器 -->
+        <div class="mode-switcher">
+          <button class="mode-btn active" onclick="setControlMode('classic', this)">🕹️ 经典操作 CLASSIC</button>
+          <button class="mode-btn" onclick="setControlMode('modern', this)">⚡ 现代操作 MODERN</button>
+        </div>
+      </div>
+
+      <!-- 格斗家面板 1：隆 (Ryu) -->
+      <div id="ryu" class="fighter-panel active">
+        <div class="fighter-layout">
+          <div class="fighter-bio">
+            <span class="style-badge">流派：暗杀拳（波动流）</span>
+            <h3>隆 · RYU</h3>
+            <p class="bio-desc">追求“真格斗家”之道的孤高武者。讲究扎实的<strong>“立回（Footsies）”</strong>与“波升牵制”——利用不同速度的波动拳封锁对手地面推进，诱使对手起跳后用无敌昇龙拳精准对空。</p>
+            <div class="tip-box">
+              <strong>🔥 实战技巧：</strong>中距离多用站中脚（2MK）取消斗气冲刺（Drive Rush）接连段；电刃练气强化后，波掌击可打出极高破防压制。
+            </div>
+          </div>
+
+          <div class="move-list">
+            <h4>核心必杀技指令表（点击招式测试斗气消耗）</h4>
+            <div class="move-item">
+              <div class="move-name"><strong>波动拳</strong><small>中远程气功牵制</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↘ → + 拳" data-modern="SP 键">↓ ↘ → + 拳</kbd>
+            </div>
+            <div class="move-item">
+              <div class="move-name"><strong>昇龙拳</strong><small>对空神技 / 起身无敌</small></div>
+              <kbd class="kbd-cmd" data-classic="→ ↓ ↘ + 拳" data-modern="→ + SP 键">→ ↓ ↘ + 拳</kbd>
+            </div>
+            <div class="move-item od-move" onclick="consumeDrive(2)">
+              <div class="move-name"><strong>OD 强化波动拳 ⚡</strong><small>消耗 2 格斗气 · 高速击倒</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↘ → + 两个拳" data-modern="SP + 辅助键">↓ ↘ → + 两个拳</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 格斗家面板 2：春丽 (Chun-Li) -->
+      <div id="chunli" class="fighter-panel">
+        <div class="fighter-layout">
+          <div class="fighter-bio">
+            <span class="style-badge">流派：中国北派武术</span>
+            <h3>春丽 · CHUN-LI</h3>
+            <p class="bio-desc">以全场顶尖的高速行走步法与长距离中距离拳脚压制见长。招牌技<strong>百裂脚</strong>与<strong>气功拳</strong>极具节奏变化，适合通过行云流水的高低段择与投技打乱对手防御节奏。</p>
+            <div class="tip-box">
+              <strong>🔥 实战技巧：</strong>利用后重拳（4HP）与站中脚抢占中距离优势，进入“行云流水”架势后可派生多段中下段突袭连招。
+            </div>
+          </div>
+
+          <div class="move-list">
+            <h4>核心必杀技指令表（点击招式测试斗气消耗）</h4>
+            <div class="move-item">
+              <div class="move-name"><strong>气功拳</strong><small>脱手慢波掩护前冲</small></div>
+              <kbd class="kbd-cmd" data-classic="← 蓄力 → + 拳" data-modern="← + SP 键">← 蓄力 → + 拳</kbd>
+            </div>
+            <div class="move-item">
+              <div class="move-name"><strong>百裂脚</strong><small>中距离连段收尾</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↘ → + 脚" data-modern="↓ + SP 键">↓ ↘ → + 脚</kbd>
+            </div>
+            <div class="move-item od-move" onclick="consumeDrive(2)">
+              <div class="move-name"><strong>OD 天昇脚 ⚡</strong><small>消耗 2 格斗气 · 无敌对空反击</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↓ + 两个脚" data-modern="→ + SP + 辅助键">↓ ↓ + 两个脚</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 格斗家面板 3：卢克 (Luke) -->
+      <div id="luke" class="fighter-panel">
+        <div class="fighter-layout">
+          <div class="fighter-bio">
+            <span class="style-badge">流派：军用综合格斗 (MMA)</span>
+            <h3>卢克 · LUKE</h3>
+            <p class="bio-desc">《街头霸王6》封面主力格斗家。主打现代军用综合格斗，拥有极快弹速的<strong>闪光冲击波</strong>与霸道的近身拳脚，擅长利用<strong>斗气冲刺（Drive Rush）</strong>贴脸打出高爆发蓄力连段。</p>
+            <div class="tip-box">
+              <strong>🔥 实战技巧：</strong>在闪光指虎（Flash Knuckle）蓄力最佳时机（Perfect 帧）松开按键，可获得额外浮空高度衔接超必杀技。
+            </div>
+          </div>
+
+          <div class="move-list">
+            <h4>核心必杀技指令表（点击招式测试斗气消耗）</h4>
+            <div class="move-item">
+              <div class="move-name"><strong>闪光冲击波</strong><small>超高速地面直线弹道</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↘ → + 拳" data-modern="SP 键">↓ ↘ → + 拳</kbd>
+            </div>
+            <div class="move-item">
+              <div class="move-name"><strong>升龙重击</strong><small>强力对空与连段终结</small></div>
+              <kbd class="kbd-cmd" data-classic="→ ↓ ↘ + 拳" data-modern="→ + SP 键">→ ↓ ↘ + 拳</kbd>
+            </div>
+            <div class="move-item od-move" onclick="consumeDrive(2)">
+              <div class="move-name"><strong>OD 闪光指虎 ⚡</strong><small>消耗 2 格斗气 · 墙角高伤弹墙</small></div>
+              <kbd class="kbd-cmd" data-classic="↓ ↙ ← + 两个拳" data-modern="← + SP + 辅助键">↓ ↙ ← + 两个拳</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 底部版权与设计者署名 -->
