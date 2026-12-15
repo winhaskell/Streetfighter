@@ -549,4 +549,98 @@ body {
   border-left: 4px solid var(--drive-green);
 }
 
+
 .move-item.od-move:hover {
+  border-color: var(--drive-green);
+  transform: translateX(4px);
+}
+
+.move-name strong {
+  display: block;
+  font-size: 15px;
+}
+
+.move-name small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.kbd-cmd {
+  background: #0b0c10;
+  color: var(--neon-cyan);
+  border: 1.5px solid var(--neon-pink);
+  padding: 6px 14px;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.25);
+}
+
+/* 5. 底部署名 */
+.sf-footer {
+  background: #08090c;
+  border-top: 2px solid var(--neon-pink);
+  text-align: center;
+  padding: 36px 20px;
+  font-size: 14px;
+}
+
+.footer-slogan {
+  color: var(--neon-cyan);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.footer-designer {
+  color: var(--text-muted);
+}
+
+.footer-designer a {
+  color: var(--neon-pink);
+  text-decoration: none;
+  font-weight: 800;
+  border-bottom: 1.5px solid var(--neon-pink);
+  padding-bottom: 2px;
+  transition: color 0.3s;
+}
+
+.footer-designer a:hover {
+  color: var(--neon-cyan);
+  border-bottom-color: var(--neon-cyan);
+}
+
+/* 手机端自适应 */
+@media (max-width: 820px) {
+  .fighter-layout {
+    grid-template-columns: 1fr;
+  }
+  .drive-system {
+    display: none; /* 窄屏下隐藏顶部斗气槽保持导航清爽 */
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--bg-dark);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 2px solid var(--neon-pink);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .sf-hero {
+    height: 440px;
+  }
+}
+
+
+
