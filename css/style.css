@@ -1,0 +1,552 @@
+:root {
+  --bg-dark: #0b0c10;          /* 深夜街机底色 */
+  --bg-panel: #141720;         /* 卡片深蓝灰 */
+  --neon-cyan: #00f0ff;        /* 波动拳电光青 */
+  --neon-pink: #ff007f;        /* 涂鸦品红 */
+  --drive-green: #39ff14;      /* 斗气槽荧光绿 */
+  --burnout-red: #ff2a2a;      /* 斗气枯竭警报红 */
+  --text-main: #f4f6fa;
+  --text-muted: #9aa3b2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 1. 顶部涂鸦霓虹导航栏 */
+.sf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 12, 16, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--neon-pink);
+  box-shadow: 0 4px 25px rgba(255, 0, 127, 0.25);
+}
+
+.nav-inner {
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+.sf-badge {
+  background: linear-gradient(135deg, var(--neon-pink), #b00058);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.2rem;
+  font-style: italic;
+  padding: 4px 10px;
+  transform: skewX(-14deg);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  font-style: italic;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--neon-cyan);
+  letter-spacing: 1px;
+}
+
+/* 动态 6 格斗气槽 (Drive Gauge) */
+.drive-system {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.drive-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--drive-green);
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+  transition: color 0.3s;
+}
+
+.drive-label.burnout {
+  color: var(--burnout-red);
+  text-shadow: 0 0 10px var(--burnout-red);
+  animation: blinkAlert 0.6s infinite alternate;
+}
+
+@keyframes blinkAlert {
+  from { opacity: 1; }
+  to { opacity: 0.4; }
+}
+
+.drive-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.drive-cell {
+  width: 28px;
+  height: 11px;
+  background: var(--drive-green);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.7);
+  transform: skewX(-22deg);
+  transition: all 0.25s ease;
+}
+
+.drive-cell.empty {
+  background: #232734;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.drive-bar.burnout-mode .drive-cell {
+  background: #3d1215;
+  border: 1px solid var(--burnout-red);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.3s, text-shadow 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--neon-cyan);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* 2. 三图街机轮播 (保留 20% 极浅底色，完整展现原图张力) */
+.sf-hero {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  background: #08090c;
+  border-bottom: 3px solid var(--neon-cyan);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-mask {
+  height: 100%;
+  background: rgba(13, 15, 20, 0.25); /* 严格保留 20%-25% 极浅底色，原图色彩完全通透 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-content {
+  max-width: 780px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+}
+
+.neon-tag {
+  display: inline-block;
+  background: rgba(11, 12, 16, 0.75);
+  border: 1.5px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transform: skewX(-12deg);
+  margin-bottom: 18px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.hero-content p {
+  font-size: 1.05rem;
+  color: #eef2f8;
+  margin-bottom: 30px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-pink,
+.btn-cyan {
+  padding: 12px 28px;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transform: skewX(-12deg);
+  transition: all 0.25s ease;
+}
+
+.btn-pink {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 0, 127, 0.6);
+}
+
+.btn-pink:hover {
+  background: #ff2a93;
+  transform: skewX(-12deg) translateY(-2px);
+}
+
+.btn-cyan {
+  background: rgba(11, 12, 16, 0.75);
+  color: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+}
+
+.btn-cyan:hover {
+  background: var(--neon-cyan);
+  color: #0b0c10;
+  text-shadow: none;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(11, 12, 16, 0.6);
+  border: 1.5px solid var(--neon-pink);
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.carousel-btn:hover {
+  background: var(--neon-pink);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dot {
+  width: 12px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: skewX(-20deg);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  width: 30px;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* 3. 历代版本演进时间轴 */
+.section {
+  padding: 80px 0;
+}
+
+.bg-dark-alt {
+  background: #0f1118;
+  border-top: 1px solid #222634;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.sub-neon {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--neon-pink);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  font-size: 2.1rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 26px;
+}
+
+.evo-card {
+  background: var(--bg-panel);
+  border: 1px solid #262b3b;
+  border-top: 4px solid var(--neon-cyan);
+  padding: 30px 26px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.evo-card.highlight-pink {
+  border-top-color: var(--neon-pink);
+}
+
+.evo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 240, 255, 0.14);
+}
+
+.evo-year {
+  font-size: 1.8rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--neon-cyan);
+  margin-bottom: 10px;
+}
+
+.evo-card.highlight-pink .evo-year {
+  color: var(--neon-pink);
+}
+
+.evo-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.evo-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.evo-tag {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 12px;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+/* 4. 格斗家切换 + 经典/现代操作切换器 */
+.control-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 30px;
+  background: var(--bg-panel);
+  padding: 16px 22px;
+  border: 1px solid #282d3e;
+}
+
+.fighter-tabs,
+.mode-switcher {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn,
+.mode-btn {
+  padding: 10px 20px;
+  background: #1b1f2c;
+  color: var(--text-main);
+  border: 1.5px solid #32384d;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition: all 0.25s;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  background: var(--neon-cyan);
+  color: #0b0c10;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+}
+
+.mode-btn.active,
+.mode-btn:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 14px rgba(255, 0, 127, 0.5);
+}
+
+.fighter-panel {
+  display: none;
+  background: var(--bg-panel);
+  border: 1.5px solid var(--neon-cyan);
+  padding: 36px;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.08);
+}
+
+.fighter-panel.active {
+  display: block;
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fighter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.style-badge {
+  display: inline-block;
+  background: rgba(255, 0, 127, 0.15);
+  color: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.fighter-bio h3 {
+  font-size: 2rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--neon-cyan);
+  margin-bottom: 14px;
+}
+
+.bio-desc {
+  color: #d2d8e4;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.tip-box {
+  background: rgba(0, 240, 255, 0.07);
+  border-left: 4px solid var(--neon-cyan);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: #dbe4f0;
+}
+
+.move-list h4 {
+  font-size: 1.05rem;
+  color: var(--neon-pink);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.move-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #1a1e2b;
+  border: 1px solid #2d3346;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  transition: border-color 0.25s, transform 0.2s;
+}
+
+.move-item:hover {
+  border-color: var(--neon-cyan);
+}
+
+.move-item.od-move {
+  cursor: pointer;
+  border-left: 4px solid var(--drive-green);
+}
+
+.move-item.od-move:hover {
